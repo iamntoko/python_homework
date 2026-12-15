@@ -5,8 +5,9 @@ DB_PATH = Path(__file__).resolve().parent.parent / "db" / "lesson.db"
 
 
 def main() -> None:
-    conn = sqlite3.connect(DB_PATH)
     try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.execute("PRAGMA foreign_keys = 1")
         cursor = conn.cursor()
 
         # Task 1: Complex JOINs with Aggregation
